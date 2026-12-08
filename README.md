@@ -160,13 +160,13 @@ const omKoshti = {
 > **It's your turn!** Click any `⬜` tile below and hit **Create Issue** — `.github/workflows/arena.yml` automatically updates this README board in seconds.
 
 <!-- ARENA:START -->
-<!-- STATE:_________:X -->
-| [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-0&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-1&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-2&body=Just+click+%22Create%22+to+lock+in+your+move!) |
+<!-- STATE:__X______:O -->
+| [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-0&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-1&body=Just+click+%22Create%22+to+lock+in+your+move!) | ❌ |
 | :---: | :---: | :---: |
 | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-3&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-4&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-5&body=Just+click+%22Create%22+to+lock+in+your+move!) |
 | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-6&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-7&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-8&body=Just+click+%22Create%22+to+lock+in+your+move!) |
 
-**Next Turn:** `X` · **Last Move:** [@koshtI-JI](https://github.com/koshtI-JI) · [Reset Board ↻](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Areset&body=Submit+to+start+a+fresh+round!)
+**Next Turn:** `O` · **Last Move:** [@koshtI-JI](https://github.com/koshtI-JI) · [Reset Board ↻](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Areset&body=Submit+to+start+a+fresh+round!)
 <!-- ARENA:END -->
 
 <br />
