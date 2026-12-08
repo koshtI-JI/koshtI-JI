@@ -85,6 +85,14 @@
   font-size: inherit;
 }
 
+.gh-markdown h4 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.65rem;
+  color: var(--gh-fg);
+}
+
 .gh-markdown table {
   width: 100%;
   border-collapse: collapse;
@@ -111,10 +119,47 @@
   background-color: var(--gh-table-alt);
 }
 
+.gh-markdown table:not([width="100%"]) td:first-child code,
+.gh-markdown table:not([width="100%"]) td:last-child {
+  white-space: nowrap;
+}
+
+.gh-markdown table[width="100%"] {
+  border-collapse: separate;
+  border-spacing: 0.65rem;
+  margin-left: -0.65rem;
+  margin-right: -0.65rem;
+  width: calc(100% + 1.3rem);
+}
+
+.gh-markdown table[width="100%"] td {
+  padding: 0.35rem 0.35rem 0.55rem;
+  border: 1px solid var(--gh-border);
+  border-radius: 14px;
+  background-color: var(--gh-details-bg);
+}
+
+.gh-markdown table[width="100%"] tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.gh-markdown table[width="100%"] td p[align="center"] {
+  margin-top: 0.45rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.84rem;
+}
+
 .gh-markdown td img {
   display: inline-block;
   vertical-align: middle;
   margin: 2px 3px 2px 0;
+}
+
+.gh-markdown table[width="100%"] td img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border-radius: 10px;
 }
 
 .gh-markdown details {

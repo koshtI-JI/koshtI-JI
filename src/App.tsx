@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Check, Copy, Moon, Sun } from 'lucide-react';
 import rawReadme from '../README.md?raw';
-import rawHeroDark from '../assets/hero-dark.svg?raw';
-import rawHeroLight from '../assets/hero-light.svg?raw';
+import rawBlueprintDark from '../assets/blueprint-dark.svg?raw';
+import rawBlueprintLight from '../assets/blueprint-light.svg?raw';
+import rawRadarDark from '../assets/radar-dark.svg?raw';
+import rawArenaWorkflow from '../.github/workflows/arena.yml?raw';
 import rawProfile3dWorkflow from '../.github/workflows/profile-3d.yml?raw';
 import rawGuestbookWorkflow from '../.github/workflows/guestbook.yml?raw';
 import { CodeViewer } from './components/CodeViewer';
@@ -18,8 +20,8 @@ import {
   sanitizeHandle,
 } from './utils/readmeTransform';
 
-type ActiveTab = 'preview' | 'readme' | 'heroDark' | 'heroLight' | 'profile3d' | 'guestbook';
-type FileKey = Exclude<ActiveTab, 'preview'>;
+type FileKey = 'readme' | 'blueprintDark' | 'blueprintLight' | 'radarDark' | 'arena' | 'profile3d' | 'guestbook';
+type ActiveTab = 'preview' | FileKey;
 
 function triggerFileDownload(filename: string, content: string) {
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -48,37 +50,44 @@ export function App() {
   const stats = useMemo(() => computeDocumentStats(readmeContent), [readmeContent]);
   const effectiveUsername = sanitizeHandle(overrides.githubUsername, DEFAULT_OVERRIDES.githubUsername);
 
-  const fileRegistry: Record<FileKey, { label: string; filename: string; downloadName: string; language: string; content: string }> = {
+  const fileRegistry: Record<FileKey, { filename: string; downloadName: string; language: string; content: string }> = {
     readme: {
-      label: 'README.md',
       filename: 'README.md',
       downloadName: 'README.md',
       language: 'Markdown',
       content: readmeContent,
     },
-    heroDark: {
-      label: 'hero-dark.svg',
-      filename: 'assets/hero-dark.svg',
-      downloadName: 'hero-dark.svg',
-      language: 'SVG + CSS Keyframes',
-      content: rawHeroDark,
+    blueprintDark: {
+      filename: 'assets/blueprint-dark.svg',
+      downloadName: 'blueprint-dark.svg',
+      language: 'SVG + CSS Animations',
+      content: rawBlueprintDark,
     },
-    heroLight: {
-      label: 'hero-light.svg',
-      filename: 'assets/hero-light.svg',
-      downloadName: 'hero-light.svg',
-      language: 'SVG + CSS Keyframes',
-      content: rawHeroLight,
+    blueprintLight: {
+      filename: 'assets/blueprint-light.svg',
+      downloadName: 'blueprint-light.svg',
+      language: 'SVG + CSS Animations',
+      content: rawBlueprintLight,
+    },
+    radarDark: {
+      filename: 'assets/radar-dark.svg',
+      downloadName: 'radar-dark.svg',
+      language: 'SVG + CSS Animations',
+      content: rawRadarDark,
+    },
+    arena: {
+      filename: '.github/workflows/arena.yml',
+      downloadName: 'arena.yml',
+      language: 'GitHub Actions YAML',
+      content: rawArenaWorkflow,
     },
     profile3d: {
-      label: 'profile-3d.yml',
       filename: '.github/workflows/profile-3d.yml',
       downloadName: 'profile-3d.yml',
       language: 'GitHub Actions YAML',
       content: profile3dContent,
     },
     guestbook: {
-      label: 'guestbook.yml',
       filename: '.github/workflows/guestbook.yml',
       downloadName: 'guestbook.yml',
       language: 'GitHub Actions YAML',
@@ -124,8 +133,9 @@ export function App() {
   const tabs: Array<{ key: ActiveTab; label: string; mono?: boolean }> = [
     { key: 'preview', label: 'Live Preview' },
     { key: 'readme', label: 'README.md', mono: true },
-    { key: 'heroDark', label: 'hero-dark.svg', mono: true },
-    { key: 'heroLight', label: 'hero-light.svg', mono: true },
+    { key: 'blueprintDark', label: 'blueprint.svg', mono: true },
+    { key: 'radarDark', label: 'radar.svg', mono: true },
+    { key: 'arena', label: 'arena.yml', mono: true },
     { key: 'profile3d', label: 'profile-3d.yml', mono: true },
     { key: 'guestbook', label: 'guestbook.yml', mono: true },
   ];
@@ -137,7 +147,7 @@ export function App() {
           <div className="flex items-center gap-2 text-sm font-medium min-w-0">
             <span className="font-semibold tracking-tight text-[#E6EDF3] whitespace-nowrap">Om Koshti</span>
             <span className="text-[#6E7681]" aria-hidden="true">/</span>
-            <span className="font-mono text-[#8B949E] truncate">{effectiveUsername} Profile Studio</span>
+            <span className="font-mono text-[#8B949E] truncate">{effectiveUsername} Dual-Core Profile</span>
           </div>
 
           <button

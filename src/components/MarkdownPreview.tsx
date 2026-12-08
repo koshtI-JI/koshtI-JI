@@ -1,10 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import heroDarkSvg from '../../assets/hero-dark.svg?raw';
-import heroLightSvg from '../../assets/hero-light.svg?raw';
+import blueprintDarkSvg from '../../assets/blueprint-dark.svg?raw';
+import blueprintLightSvg from '../../assets/blueprint-light.svg?raw';
+import radarDarkSvg from '../../assets/radar-dark.svg?raw';
+import radarLightSvg from '../../assets/radar-light.svg?raw';
 import footerDarkSvg from '../../assets/footer-dark.svg?raw';
 import footerLightSvg from '../../assets/footer-light.svg?raw';
+import projCglDarkSvg from '../../assets/proj-cgl-dark.svg?raw';
+import projCglLightSvg from '../../assets/proj-cgl-light.svg?raw';
+import projPortfolioDarkSvg from '../../assets/proj-portfolio-dark.svg?raw';
+import projPortfolioLightSvg from '../../assets/proj-portfolio-light.svg?raw';
+import projMetaDarkSvg from '../../assets/proj-meta-dark.svg?raw';
+import projMetaLightSvg from '../../assets/proj-meta-light.svg?raw';
+import projSaasDarkSvg from '../../assets/proj-saas-dark.svg?raw';
+import projSaasLightSvg from '../../assets/proj-saas-light.svg?raw';
+import projSapDarkSvg from '../../assets/proj-sap-dark.svg?raw';
+import projSapLightSvg from '../../assets/proj-sap-light.svg?raw';
+import { ArenaPlayground } from './ArenaPlayground';
 
 interface MarkdownPreviewProps {
   markdown: string;
@@ -15,6 +28,7 @@ interface MarkdownPreviewProps {
 function slugifyHeading(text: string): string {
   return text
     .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
     .replace(/`/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
@@ -183,7 +197,7 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
 
     return DOMPurify.sanitize(rawHtml, {
       ADD_TAGS: ['picture', 'source', 'details', 'summary'],
-      ADD_ATTR: ['align', 'target', 'media', 'srcset', 'width', 'height', 'alt', 'open'],
+      ADD_ATTR: ['align', 'target', 'media', 'srcset', 'width', 'height', 'alt', 'open', 'valign'],
     });
   }, [markdown]);
 
@@ -213,13 +227,21 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
       }
 
       // Bind local custom animated SVGs directly via data URI for instant live Dark/Light morphing
-      if (rawSrc.includes('assets/hero-')) {
-        img.src = svgToDataUri(isDark ? heroDarkSvg : heroLightSvg);
-        continue;
-      }
+      const localSvgMap: Array<[string, string, string]> = [
+        ['assets/blueprint-', blueprintDarkSvg, blueprintLightSvg],
+        ['assets/radar-', radarDarkSvg, radarLightSvg],
+        ['assets/footer-', footerDarkSvg, footerLightSvg],
+        ['assets/proj-cgl-', projCglDarkSvg, projCglLightSvg],
+        ['assets/proj-portfolio-', projPortfolioDarkSvg, projPortfolioLightSvg],
+        ['assets/proj-meta-', projMetaDarkSvg, projMetaLightSvg],
+        ['assets/proj-saas-', projSaasDarkSvg, projSaasLightSvg],
+        ['assets/proj-sap-', projSapDarkSvg, projSapLightSvg],
+      ];
 
-      if (rawSrc.includes('assets/footer-')) {
-        img.src = svgToDataUri(isDark ? footerDarkSvg : footerLightSvg);
+      const matchedLocal = localSvgMap.find(([prefix]) => rawSrc.includes(prefix));
+      if (matchedLocal) {
+        const [, darkSvg, lightSvg] = matchedLocal;
+        img.src = svgToDataUri(isDark ? darkSvg : lightSvg);
         continue;
       }
 
@@ -258,42 +280,46 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
   const isDark = previewTheme === 'dark';
 
   return (
-    <div
-      className={`rounded-xl border transition-colors overflow-hidden ${
-        isDark
-          ? 'bg-[#0D1117] border-[#30363D] text-[#E6EDF3] gh-theme-dark'
-          : 'bg-white border-[#D0D7DE] text-[#1F2328] gh-theme-light'
-      }`}
-    >
+    <div className="space-y-4">
       <div
-        className={`flex items-center justify-between px-5 py-3 border-b text-xs font-mono ${
-          isDark ? 'border-[#21262D] text-[#8B949E]' : 'border-[#D0D7DE] text-[#656D76]'
+        className={`rounded-xl border transition-colors overflow-hidden ${
+          isDark
+            ? 'bg-[#0D1117] border-[#30363D] text-[#E6EDF3] gh-theme-dark'
+            : 'bg-white border-[#D0D7DE] text-[#1F2328] gh-theme-light'
         }`}
       >
-        <span>{githubUsername} / README.md</span>
-        <span>{isDark ? 'Cyber-Neon Dark Mode' : 'Apple-Minimalist Light Mode'}</span>
-      </div>
-
-      <article
-        ref={containerRef}
-        className="gh-markdown px-5 py-6 sm:px-9 sm:py-8 overflow-x-auto"
-        dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-      />
-
-      {fallbackNotice && (
         <div
-          className={`px-6 py-3 border-t text-xs ${
-            isDark
-              ? 'border-[#21262D] text-[#8B949E] bg-[#161B22]/60'
-              : 'border-[#D0D7DE] text-[#656D76] bg-[#F6F8FA]'
+          className={`flex items-center justify-between px-5 py-3 border-b text-xs font-mono ${
+            isDark ? 'border-[#21262D] text-[#8B949E]' : 'border-[#D0D7DE] text-[#656D76]'
           }`}
         >
-          Live preview renders the 3D Isometric Contribution City locally until{' '}
-          <code className="font-mono">.github/workflows/profile-3d.yml</code> runs on GitHub. Your copyable{' '}
-          <code className="font-mono">README.md</code> preserves the exact <code className="font-mono">&lt;picture&gt;</code>{' '}
-          auto-morphing paths.
+          <span>{githubUsername} / README.md</span>
+          <span>{isDark ? 'Dual-Core Obsidian Blueprint' : 'Swiss Drafting Light Mode'}</span>
         </div>
-      )}
+
+        <article
+          ref={containerRef}
+          className="gh-markdown px-5 py-6 sm:px-9 sm:py-8 overflow-x-auto"
+          dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
+        />
+
+        {fallbackNotice && (
+          <div
+            className={`px-6 py-3 border-t text-xs ${
+              isDark
+                ? 'border-[#21262D] text-[#8B949E] bg-[#161B22]/60'
+                : 'border-[#D0D7DE] text-[#656D76] bg-[#F6F8FA]'
+            }`}
+          >
+            3D Isometric City renders locally in preview until{' '}
+            <code className="font-mono">.github/workflows/profile-3d.yml</code> runs on GitHub. All{' '}
+            <code className="font-mono">&lt;picture&gt;</code> auto-morphing paths remain exact in{' '}
+            <code className="font-mono">README.md</code>.
+          </div>
+        )}
+      </div>
+
+      <ArenaPlayground isDark={isDark} />
     </div>
   );
 }

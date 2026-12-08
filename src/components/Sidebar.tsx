@@ -9,7 +9,9 @@ interface SidebarProps {
   onChange: (next: ProfileOverrides) => void;
   onReset: () => void;
   onSelectSection: (id: string) => void;
-  onDownloadFile: (fileKey: 'readme' | 'heroDark' | 'heroLight' | 'profile3d' | 'guestbook') => void;
+  onDownloadFile: (
+    fileKey: 'readme' | 'blueprintDark' | 'blueprintLight' | 'radarDark' | 'arena' | 'profile3d' | 'guestbook',
+  ) => void;
 }
 
 export function Sidebar({
@@ -84,7 +86,7 @@ export function Sidebar({
         </div>
 
         <p className="mt-3.5 text-xs leading-relaxed text-[#8B949E]">
-          Updates <code className="font-mono text-[#C9D1D9]">README.md</code>, Guestbook issue links, and{' '}
+          Updates <code className="font-mono text-[#C9D1D9]">README.md</code>, Arena/Guestbook links, and{' '}
           <code className="font-mono text-[#C9D1D9]">profile-3d.yml</code> live.
         </p>
       </section>
@@ -118,46 +120,27 @@ export function Sidebar({
 
       <section className="rounded-xl border border-[#21262D] bg-[#161B22] p-5 space-y-2">
         <h2 className="text-sm font-semibold text-[#E6EDF3] mb-1">Export Repo Files</h2>
-        <button
-          type="button"
-          onClick={() => onDownloadFile('readme')}
-          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
-        >
-          <span>README.md</span>
-          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onDownloadFile('heroDark')}
-          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
-        >
-          <span>assets/hero-dark.svg</span>
-          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onDownloadFile('heroLight')}
-          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
-        >
-          <span>assets/hero-light.svg</span>
-          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onDownloadFile('profile3d')}
-          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
-        >
-          <span>profile-3d.yml</span>
-          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => onDownloadFile('guestbook')}
-          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
-        >
-          <span>guestbook.yml</span>
-          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-        </button>
+        {(
+          [
+            ['readme', 'README.md'],
+            ['blueprintDark', 'assets/blueprint-dark.svg'],
+            ['blueprintLight', 'assets/blueprint-light.svg'],
+            ['radarDark', 'assets/radar-dark.svg'],
+            ['arena', '.github/workflows/arena.yml'],
+            ['profile3d', '.github/workflows/profile-3d.yml'],
+            ['guestbook', '.github/workflows/guestbook.yml'],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onDownloadFile(key)}
+            className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
+          >
+            <span className="truncate">{label}</span>
+            <Download className="w-3.5 h-3.5 text-sky-400 shrink-0" aria-hidden="true" />
+          </button>
+        ))}
       </section>
     </aside>
   );

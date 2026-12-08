@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206" role="img" aria-label="Path to CGL — Flagship Full-Stack Exam PWA Light Mode">
+  <defs>
+    <linearGradient id="cglBgL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F9FF" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+      @keyframes flow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+      .trace { stroke-dasharray: 8 10; animation: flow 1.4s linear infinite; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="198" rx="16" fill="url(#cglBgL)" stroke="#7DD3FC" stroke-width="1.25" />
+
+  <circle cx="34" cy="34" r="4" fill="#16A34A" />
+  <text x="46" y="38" class="mono" font-size="10.5" fill="#15803D" letter-spacing="1">FLAGSHIP LIVE PRODUCTION · PWA</text>
+  <text x="28" y="72" class="sans" font-size="23" font-weight="700" fill="#0F172A">Path to CGL — Mock Exam Engine</text>
+  <text x="28" y="96" class="sans" font-size="13" fill="#475569">Full-stack SSC CGL exam platform with live timed tests, accuracy</text>
+  <text x="28" y="115" class="sans" font-size="13" fill="#475569">analytics, leaderboards, revision vault &amp; edge multi-model AI proxy.</text>
+
+  <rect x="28" y="136" width="66" height="24" rx="6" fill="#E0F2FE" stroke="#BAE6FD" />
+  <text x="61" y="152" text-anchor="middle" class="mono" font-size="10.5" fill="#0369A1">React</text>
+
+  <rect x="102" y="136" width="94" height="24" rx="6" fill="#E0F2FE" stroke="#BAE6FD" />
+  <text x="149" y="152" text-anchor="middle" class="mono" font-size="10.5" fill="#0369A1">TypeScript</text>
+
+  <rect x="204" y="136" width="102" height="24" rx="6" fill="#E0E7FF" stroke="#C7D2FE" />
+  <text x="255" y="152" text-anchor="middle" class="mono" font-size="10.5" fill="#4338CA">CF Workers</text>
+
+  <rect x="314" y="136" width="84" height="24" rx="6" fill="#FEF3C7" stroke="#FDE68A" />
+  <text x="356" y="152" text-anchor="middle" class="mono" font-size="10.5" fill="#B45309">Firebase</text>
+
+  <text x="28" y="184" class="mono" font-size="11" fill="#0284C7">↗ koshti-ji.github.io/SSC-CGL  ·  github.com/koshtI-JI/SSC-CGL</text>
+
+  <rect x="466" y="24" width="388" height="158" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="484" y="46" class="mono" font-size="9.5" fill="#64748B" letter-spacing="0.9">EDGE AI REQUEST PIPELINE</text>
+
+  <rect x="484" y="64" width="100" height="58" rx="8" fill="#F0F9FF" stroke="#38BDF8" />
+  <text x="534" y="88" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#0C4A6E">Exam PWA</text>
+  <text x="534" y="106" text-anchor="middle" class="mono" font-size="9" fill="#0284C7">Timer + Vault</text>
+
+  <line x1="584" y1="93" x2="618" y2="93" stroke="#BAE6FD" stroke-width="2" />
+  <line class="trace" x1="584" y1="93" x2="618" y2="93" stroke="#0284C7" stroke-width="2" />
+
+  <rect x="618" y="64" width="108" height="58" rx="8" fill="#EEF2FF" stroke="#818CF8" />
+  <text x="672" y="88" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#312E81">CF Worker</text>
+  <text x="672" y="106" text-anchor="middle" class="mono" font-size="9" fill="#4F46E5">AI Proxy Edge</text>
+
+  <line x1="726" y1="93" x2="754" y2="93" stroke="#C7D2FE" stroke-width="2" />
+  <line class="trace" x1="726" y1="93" x2="754" y2="93" stroke="#4F46E5" stroke-width="2" />
+
+  <rect x="754" y="64" width="84" height="58" rx="8" fill="#FFFBEB" stroke="#F59E0B" />
+  <text x="796" y="88" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#78350F">LLMs + DB</text>
+  <text x="796" y="106" text-anchor="middle" class="mono" font-size="9" fill="#B45309">Zero-Key</text>
+
+  <text x="484" y="158" class="mono" font-size="10" fill="#15803D">● Offline PWA</text>
+  <text x="588" y="158" class="mono" font-size="10" fill="#0284C7">● Live Leaderboards</text>
+  <text x="732" y="158" class="mono" font-size="10" fill="#4F46E5">● Multi-Model AI</text>
+</svg>

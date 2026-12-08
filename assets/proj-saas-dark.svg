@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 206" width="432" height="206" role="img" aria-label="AI Analytics SaaS Dashboard — Real-Time Telemetry Suite">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .sans { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
+      @keyframes spark { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
+      .wave { stroke-dasharray: 240; animation: spark 2.8s ease-out infinite; }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="426" height="200" rx="14" fill="#0E1220" stroke="#2C2E52" stroke-width="1.2" />
+  <rect x="20" y="3" width="90" height="2.5" rx="1" fill="#818CF8" />
+
+  <text x="22" y="30" class="mono" font-size="9.5" fill="#A5B4FC" letter-spacing="0.9">REAL-TIME SAAS · CLOUD FIRESTORE</text>
+  <text x="22" y="56" class="sans" font-size="18" font-weight="700" fill="#F8FAFC">AI Analytics SaaS Dashboard</text>
+  <text x="22" y="77" class="sans" font-size="12" fill="#94A3B8">Live operational metrics, Firebase Auth RBAC &amp; real-time</text>
+  <text x="22" y="94" class="sans" font-size="12" fill="#94A3B8">REST API telemetry pipelines in a responsive Tailwind UI.</text>
+
+  <!-- Live Animated Sparkline Box -->
+  <rect x="22" y="110" width="388" height="44" rx="8" fill="#090C17" stroke="#222645" />
+  <text x="34" y="123" class="mono" font-size="8.5" fill="#A5B4FC">LIVE STREAM · FIRESTORE SYNC</text>
+  <polyline class="wave" points="34,147 74,142 114,145 158,136 202,141 246,133 294,138 342,131 396,134" fill="none" stroke="#818CF8" stroke-width="2" stroke-linejoin="round" />
+
+  <text x="22" y="182" class="mono" font-size="10.5" fill="#A5B4FC">React · Tailwind · Firebase</text>
+  <text x="410" y="182" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">REST APIs</text>
+</svg>
