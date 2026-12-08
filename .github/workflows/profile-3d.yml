@@ -1,0 +1,36 @@
+name: Generate 3D Isometric Contribution City
+
+on:
+  schedule:
+    # Updates daily at 00:30 UTC
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build 3D Contribution City SVGs
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate 3D Isometric Contribution Graphs
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: koshtI-JI
+
+      - name: Commit and push generated 3D SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib/
+          git diff --staged --quiet || git commit -m "chore: update 3D isometric contribution city"
+          git push

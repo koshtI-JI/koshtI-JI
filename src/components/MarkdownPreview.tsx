@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
+import heroDarkSvg from '../../assets/hero-dark.svg?raw';
+import heroLightSvg from '../../assets/hero-light.svg?raw';
+import footerDarkSvg from '../../assets/footer-dark.svg?raw';
+import footerLightSvg from '../../assets/footer-light.svg?raw';
 
 interface MarkdownPreviewProps {
   markdown: string;
@@ -18,51 +22,107 @@ function slugifyHeading(text: string): string {
     .replace(/\s+/g, '-');
 }
 
-function buildSnakePreviewSvg(isDark: boolean): string {
-  const bg = isDark ? '#0D1117' : '#FFFFFF';
-  const border = isDark ? '#21262D' : '#D0D7DE';
-  const cellEmpty = isDark ? '#161B22' : '#EBEDF0';
-  const cell1 = isDark ? '#0E4429' : '#9BE9A8';
-  const cell2 = isDark ? '#006D32' : '#40C463';
-  const cell3 = isDark ? '#26A641' : '#30A14E';
-  const snake = '#38BDF8';
-  const snakeTail = '#0284C7';
-  const caption = isDark ? '#8B949E' : '#656D76';
+function svgToDataUri(svg: string): string {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
 
-  const cols = 42;
+/**
+ * Generates an authentic isometric 3D contribution city SVG preview matching
+ * yoshi389111/github-profile-3d-contrib (night-view for dark, gitblock for light).
+ */
+function buildIsometricCitySvg(isDark: boolean, username: string): string {
+  const bg = isDark ? '#0B101B' : '#FFFFFF';
+  const border = isDark ? '#1E2B3D' : '#D0D7DE';
+  const titleColor = isDark ? '#38BDF8' : '#0284C7';
+  const muted = isDark ? '#7D8FA3' : '#64748B';
+  const baseTop = isDark ? '#131C2B' : '#F1F5F9';
+  const baseLeft = isDark ? '#0F1623' : '#E2E8F0';
+  const baseRight = isDark ? '#0C121D' : '#CBD5E1';
+
+  const palettesDark = [
+    { top: '#182436', left: '#121C2B', right: '#0E1623' },
+    { top: '#0369A1', left: '#075985', right: '#0C4A6E' },
+    { top: '#0EA5E9', left: '#0284C7', right: '#0369A1' },
+    { top: '#38BDF8', left: '#0EA5E9', right: '#0284C7' },
+    { top: '#818CF8', left: '#6366F1', right: '#4F46E5' },
+  ];
+
+  const palettesLight = [
+    { top: '#EBEDF0', left: '#DCE0E5', right: '#CFD5DC' },
+    { top: '#9BE9A8', left: '#7DD68D', right: '#63C275' },
+    { top: '#40C463', left: '#30A850', right: '#248E40' },
+    { top: '#30A14E', left: '#23863D', right: '#1B6E30' },
+    { top: '#0284C7', left: '#0369A1', right: '#075985' },
+  ];
+
+  const palettes = isDark ? palettesDark : palettesLight;
+
+  const cols = 22;
   const rows = 7;
-  const rects: string[] = [];
+  const tileW = 13;
+  const tileH = 6.5;
+  const originX = 248;
+  const originY = 134;
+
+  const blocks: string[] = [];
+
+  // Isometric platform base
+  const p0x = originX;
+  const p0y = originY - tileH;
+  const p1x = originX + cols * tileW;
+  const p1y = originY + cols * tileH - tileH;
+  const p2x = originX + (cols - rows) * tileW;
+  const p2y = originY + (cols + rows) * tileH - tileH;
+  const p3x = originX - rows * tileW;
+  const p3y = originY + rows * tileH - tileH;
+
+  blocks.push(
+    `<polygon points="${p0x},${p0y} ${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y}" fill="${baseTop}" />`,
+    `<polygon points="${p3x},${p3y} ${p2x},${p2y} ${p2x},${p2y + 13} ${p3x},${p3y + 13}" fill="${baseLeft}" />`,
+    `<polygon points="${p2x},${p2y} ${p1x},${p1y} ${p1x},${p1y + 13} ${p2x},${p2y + 13}" fill="${baseRight}" />`,
+  );
 
   for (let c = 0; c < cols; c++) {
     for (let r = 0; r < rows; r++) {
-      const x = 18 + c * 16;
-      const y = 18 + r * 16;
-      const hash = (c * 17 + r * 31) % 11;
-      let fill = cellEmpty;
-      if (r === 3 && c >= 14 && c <= 21) {
-        fill = c === 21 ? snake : snakeTail;
-      } else if (hash === 0 || hash === 4) {
-        fill = cell1;
-      } else if (hash === 2) {
-        fill = cell2;
-      } else if (hash === 7 && c > 21) {
-        fill = cell3;
-      }
-      rects.push(`<rect x="${x}" y="${y}" width="12" height="12" rx="2.5" fill="${fill}" />`);
+      const seed = (c * 13 + r * 29 + c * r * 3) % 17;
+      let level = 0;
+      if (seed === 1 || seed === 7) level = 4;
+      else if (seed === 3 || seed === 11 || seed === 14) level = 3;
+      else if (seed === 2 || seed === 6 || seed === 9) level = 2;
+      else if (seed === 0 || seed === 5 || seed === 12) level = 1;
+
+      const h = level === 0 ? 3 : 9 + level * 12;
+      const cx = originX + (c - r) * tileW;
+      const cy = originY + (c + r) * tileH;
+      const pal = palettes[level];
+
+      const topPoly = `${cx},${cy - h - tileH} ${cx + tileW - 1},${cy - h} ${cx},${cy - h + tileH - 0.5} ${cx - tileW + 1},${cy - h}`;
+      const leftPoly = `${cx - tileW + 1},${cy - h} ${cx},${cy - h + tileH - 0.5} ${cx},${cy + tileH - 0.5} ${cx - tileW + 1},${cy}`;
+      const rightPoly = `${cx},${cy - h + tileH - 0.5} ${cx + tileW - 1},${cy - h} ${cx + tileW - 1},${cy} ${cx},${cy + tileH - 0.5}`;
+
+      blocks.push(
+        `<polygon points="${leftPoly}" fill="${pal.left}" />`,
+        `<polygon points="${rightPoly}" fill="${pal.right}" />`,
+        `<polygon points="${topPoly}" fill="${pal.top}" />`,
+      );
     }
   }
 
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 158" width="708" height="158">
-      <rect x="0.5" y="0.5" width="707" height="157" rx="8" fill="${bg}" stroke="${border}" />
-      ${rects.join('')}
-      <text x="354" y="146" text-anchor="middle" fill="${caption}" font-family="ui-monospace, monospace" font-size="11">Preview placeholder — run .github/workflows/snake.yml once on GitHub to populate the output branch</text>
+  return svgToDataUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="840" height="385">
+      <rect x="0.5" y="0.5" width="839" height="384" rx="14" fill="${bg}" stroke="${border}" />
+      <text x="28" y="34" fill="${titleColor}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="16">3D Isometric Contribution City · @${username}</text>
+      <text x="812" y="34" text-anchor="end" fill="${muted}" font-family="ui-monospace, monospace" font-size="11">${isDark ? 'profile-night-view.svg (Dark)' : 'profile-gitblock.svg (Light)'}</text>
+      <g transform="translate(88, 20)">
+        ${blocks.join('')}
+      </g>
+      <text x="420" y="366" text-anchor="middle" fill="${muted}" font-family="ui-monospace, monospace" font-size="11">Live preview render — push .github/workflows/profile-3d.yml to generate real commit towers automatically</text>
     </svg>`,
-  )}`;
+  );
 }
 
 function buildAnalyticsFallbackSvg(
-  kind: 'stats' | 'langs' | 'activity' | 'generic',
+  kind: 'stats' | 'langs' | 'generic',
   isDark: boolean,
   username: string,
   altText: string,
@@ -70,48 +130,37 @@ function buildAnalyticsFallbackSvg(
   const bg = isDark ? '#0D1117' : '#FFFFFF';
   const card = isDark ? '#161B22' : '#F6F8FA';
   const border = isDark ? '#21262D' : '#D0D7DE';
-  const accent = '#38BDF8';
+  const accent = isDark ? '#38BDF8' : '#0284C7';
   const text = isDark ? '#E6EDF3' : '#1F2328';
   const muted = isDark ? '#8B949E' : '#656D76';
 
-  if (kind === 'activity') {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="820" height="220">
-      <rect x="0.5" y="0.5" width="819" height="219" rx="8" fill="${bg}" stroke="${border}" />
-      <text x="28" y="36" fill="${accent}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="16">Contribution Activity — ${username}</text>
-      <text x="792" y="36" text-anchor="end" fill="${muted}" font-family="ui-monospace, monospace" font-size="11">Preview fallback (external endpoint rate-limited)</text>
-      <path d="M 32 168 L 95 142 L 160 156 L 230 108 L 300 124 L 375 82 L 450 112 L 525 74 L 605 98 L 690 66 L 788 88 L 788 184 L 32 184 Z" fill="rgba(2,132,199,0.22)" />
-      <polyline points="32,168 95,142 160,156 230,108 300,124 375,82 450,112 525,74 605,98 690,66 788,88" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linejoin="round" />
-      <line x1="32" y1="184" x2="788" y2="184" stroke="${border}" stroke-width="1" />
-    </svg>`;
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }
-
   if (kind === 'langs') {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 175" width="340" height="175">
-      <rect x="0.5" y="0.5" width="339" height="174" rx="8" fill="${bg}" stroke="${border}" />
-      <text x="20" y="32" fill="${accent}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="15">Most Used Languages</text>
-      <rect x="20" y="48" width="300" height="10" rx="5" fill="${card}" />
-      <rect x="20" y="48" width="132" height="10" rx="5" fill="#3178C6" />
-      <rect x="155" y="48" width="84" height="10" rx="3" fill="#F1E05A" />
-      <rect x="242" y="48" width="52" height="10" rx="3" fill="#38BDF8" />
-      <rect x="297" y="48" width="23" height="10" rx="3" fill="#E8274B" />
-      <text x="20" y="88" fill="${text}" font-family="ui-monospace, monospace" font-size="12">● TypeScript   ● JavaScript</text>
-      <text x="20" y="112" fill="${text}" font-family="ui-monospace, monospace" font-size="12">● CSS / HTML   ● ABAP</text>
-      <text x="20" y="152" fill="${muted}" font-family="ui-monospace, monospace" font-size="10.5">Live SVG loads via github-readme-stats on GitHub</text>
-    </svg>`;
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    return svgToDataUri(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170" width="340" height="170">
+        <rect x="0.5" y="0.5" width="339" height="169" rx="8" fill="${bg}" stroke="${border}" />
+        <text x="20" y="32" fill="${accent}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="15">Most Used Languages</text>
+        <rect x="20" y="48" width="300" height="10" rx="5" fill="${card}" />
+        <rect x="20" y="48" width="132" height="10" rx="5" fill="#3178C6" />
+        <rect x="155" y="48" width="84" height="10" rx="3" fill="#F1E05A" />
+        <rect x="242" y="48" width="52" height="10" rx="3" fill="#38BDF8" />
+        <rect x="297" y="48" width="23" height="10" rx="3" fill="#E8274B" />
+        <text x="20" y="88" fill="${text}" font-family="ui-monospace, monospace" font-size="12">● TypeScript   ● JavaScript</text>
+        <text x="20" y="112" fill="${text}" font-family="ui-monospace, monospace" font-size="12">● CSS / HTML   ● ABAP</text>
+        <text x="20" y="148" fill="${muted}" font-family="ui-monospace, monospace" font-size="10.5">Live SVG loads via github-readme-stats on GitHub</text>
+      </svg>`,
+    );
   }
 
   const title = kind === 'stats' ? `${username}'s GitHub Stats` : altText || 'GitHub Analytics Widget';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 175" width="430" height="175">
-    <rect x="0.5" y="0.5" width="429" height="174" rx="8" fill="${bg}" stroke="${border}" />
-    <text x="22" y="34" fill="${accent}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="15">${title}</text>
-    <text x="22" y="68" fill="${text}" font-family="ui-monospace, monospace" font-size="12.5">Username: ${username}</text>
-    <text x="22" y="94" fill="${text}" font-family="ui-monospace, monospace" font-size="12.5">Theme: Tokyo Night · Dark Canvas (#0D1117)</text>
-    <text x="22" y="120" fill="${text}" font-family="ui-monospace, monospace" font-size="12.5">Endpoint: github-readme-stats.vercel.app</text>
-    <text x="22" y="152" fill="${muted}" font-family="ui-monospace, monospace" font-size="10.5">Public Vercel endpoint temporarily returned 503 — valid URL preserved</text>
-  </svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  return svgToDataUri(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 170" width="430" height="170">
+      <rect x="0.5" y="0.5" width="429" height="169" rx="8" fill="${bg}" stroke="${border}" />
+      <text x="22" y="34" fill="${accent}" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="15">${title}</text>
+      <text x="22" y="68" fill="${text}" font-family="ui-monospace, monospace" font-size="12.5">Username: ${username}</text>
+      <text x="22" y="94" fill="${text}" font-family="ui-monospace, monospace" font-size="12.5">Theme: Tokyo Night · Dark Canvas (#0D1117)</text>
+      <text x="22" y="148" fill="${muted}" font-family="ui-monospace, monospace" font-size="10.5">External Vercel stats temporarily rate-limited — valid URL preserved</text>
+    </svg>`,
+  );
 }
 
 export function MarkdownPreview({ markdown, previewTheme, githubUsername }: MarkdownPreviewProps) {
@@ -133,8 +182,8 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
     }) as string;
 
     return DOMPurify.sanitize(rawHtml, {
-      ADD_TAGS: ['picture', 'source'],
-      ADD_ATTR: ['align', 'target', 'media', 'srcset', 'width', 'height', 'alt'],
+      ADD_TAGS: ['picture', 'source', 'details', 'summary'],
+      ADD_ATTR: ['align', 'target', 'media', 'srcset', 'width', 'height', 'alt', 'open'],
     });
   }, [markdown]);
 
@@ -144,39 +193,48 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
 
     const isDark = previewTheme === 'dark';
     const images = Array.from(root.querySelectorAll('img'));
-
     const cleanupHandlers: Array<() => void> = [];
 
     for (const img of images) {
       img.setAttribute('referrerpolicy', 'no-referrer');
       const altText = img.getAttribute('alt') ?? '';
-      const src = img.getAttribute('src') ?? '';
+      if (!img.dataset.origSrc) {
+        img.dataset.origSrc = img.getAttribute('src') ?? '';
+      }
+      const rawSrc = img.dataset.origSrc;
 
-      if (src.includes('github-contribution-grid-snake')) {
-        const picture = img.closest('picture');
-        if (picture) {
-          const sources = Array.from(picture.querySelectorAll('source'));
-          for (const source of sources) {
-            source.remove();
-          }
+      // Strip <source> tags inside <picture> during preview so our Dark/Light toggle controls morphing cleanly
+      const picture = img.closest('picture');
+      if (picture) {
+        const sources = Array.from(picture.querySelectorAll('source'));
+        for (const source of sources) {
+          source.remove();
         }
-        const targetVariant = isDark
-          ? `https://raw.githubusercontent.com/${githubUsername}/${githubUsername}/output/github-contribution-grid-snake-dark.svg`
-          : `https://raw.githubusercontent.com/${githubUsername}/${githubUsername}/output/github-contribution-grid-snake.svg`;
-        if (img.src !== targetVariant && !img.src.startsWith('data:image/svg+xml')) {
-          img.src = targetVariant;
-        }
+      }
+
+      // Bind local custom animated SVGs directly via data URI for instant live Dark/Light morphing
+      if (rawSrc.includes('assets/hero-')) {
+        img.src = svgToDataUri(isDark ? heroDarkSvg : heroLightSvg);
+        continue;
+      }
+
+      if (rawSrc.includes('assets/footer-')) {
+        img.src = svgToDataUri(isDark ? footerDarkSvg : footerLightSvg);
+        continue;
+      }
+
+      // 3D Isometric Contribution City auto-morphs Dark/Light and renders live isometric preview
+      if (rawSrc.includes('profile-3d-contrib/')) {
+        img.src = buildIsometricCitySvg(isDark, githubUsername);
+        setFallbackNotice(true);
+        continue;
       }
 
       const applyFallback = () => {
         if (img.src.startsWith('data:image/svg+xml')) return;
-        if (src.includes('github-contribution-grid-snake') || altText.toLowerCase().includes('snake')) {
-          img.src = buildSnakePreviewSvg(isDark);
-        } else if (src.includes('github-readme-activity-graph')) {
-          img.src = buildAnalyticsFallbackSvg('activity', isDark, githubUsername, altText);
-        } else if (src.includes('/top-langs/')) {
+        if (rawSrc.includes('/top-langs/')) {
           img.src = buildAnalyticsFallbackSvg('langs', isDark, githubUsername, altText);
-        } else if (src.includes('github-readme-stats')) {
+        } else if (rawSrc.includes('github-readme-stats')) {
           img.src = buildAnalyticsFallbackSvg('stats', isDark, githubUsername, altText);
         } else {
           img.src = buildAnalyticsFallbackSvg('generic', isDark, githubUsername, altText);
@@ -212,10 +270,8 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
           isDark ? 'border-[#21262D] text-[#8B949E]' : 'border-[#D0D7DE] text-[#656D76]'
         }`}
       >
-        <span>
-          {githubUsername} / README.md
-        </span>
-        <span>{isDark ? 'GitHub Dark Default' : 'GitHub Light Default'}</span>
+        <span>{githubUsername} / README.md</span>
+        <span>{isDark ? 'Cyber-Neon Dark Mode' : 'Apple-Minimalist Light Mode'}</span>
       </div>
 
       <article
@@ -232,9 +288,10 @@ export function MarkdownPreview({ markdown, previewTheme, githubUsername }: Mark
               : 'border-[#D0D7DE] text-[#656D76] bg-[#F6F8FA]'
           }`}
         >
-          Some external embeds (rate-limited Vercel stats endpoints or the ungenerated <code className="font-mono">output</code>{' '}
-          snake branch) are shown with local preview placeholders; your copyable <code className="font-mono">README.md</code>{' '}
-          keeps the exact live URLs intact.
+          Live preview renders the 3D Isometric Contribution City locally until{' '}
+          <code className="font-mono">.github/workflows/profile-3d.yml</code> runs on GitHub. Your copyable{' '}
+          <code className="font-mono">README.md</code> preserves the exact <code className="font-mono">&lt;picture&gt;</code>{' '}
+          auto-morphing paths.
         </div>
       )}
     </div>

@@ -9,8 +9,7 @@ interface SidebarProps {
   onChange: (next: ProfileOverrides) => void;
   onReset: () => void;
   onSelectSection: (id: string) => void;
-  onDownloadReadme: () => void;
-  onDownloadWorkflow: () => void;
+  onDownloadFile: (fileKey: 'readme' | 'heroDark' | 'heroLight' | 'profile3d' | 'guestbook') => void;
 }
 
 export function Sidebar({
@@ -21,8 +20,7 @@ export function Sidebar({
   onChange,
   onReset,
   onSelectSection,
-  onDownloadReadme,
-  onDownloadWorkflow,
+  onDownloadFile,
 }: SidebarProps) {
   return (
     <aside className="w-full lg:w-[280px] shrink-0 space-y-6">
@@ -86,8 +84,8 @@ export function Sidebar({
         </div>
 
         <p className="mt-3.5 text-xs leading-relaxed text-[#8B949E]">
-          Updates the live preview, copyable <code className="font-mono text-[#C9D1D9]">README.md</code>, and{' '}
-          <code className="font-mono text-[#C9D1D9]">snake.yml</code> immediately.
+          Updates <code className="font-mono text-[#C9D1D9]">README.md</code>, Guestbook issue links, and{' '}
+          <code className="font-mono text-[#C9D1D9]">profile-3d.yml</code> live.
         </p>
       </section>
 
@@ -112,29 +110,53 @@ export function Sidebar({
             <div className="font-mono font-semibold text-[#E6EDF3] tabular-nums mt-0.5">{stats.lines}</div>
           </div>
           <div>
-            <div className="text-[#8B949E]">Live Embeds</div>
+            <div className="text-[#8B949E]">Visual Assets</div>
             <div className="font-mono font-semibold text-[#E6EDF3] tabular-nums mt-0.5">{stats.externalEmbeds}</div>
           </div>
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#21262D] bg-[#161B22] p-5 space-y-2.5">
-        <h2 className="text-sm font-semibold text-[#E6EDF3] mb-1">Export Files</h2>
+      <section className="rounded-xl border border-[#21262D] bg-[#161B22] p-5 space-y-2">
+        <h2 className="text-sm font-semibold text-[#E6EDF3] mb-1">Export Repo Files</h2>
         <button
           type="button"
-          onClick={onDownloadReadme}
-          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-medium text-[#E6EDF3] transition-colors cursor-pointer"
+          onClick={() => onDownloadFile('readme')}
+          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
         >
+          <span>README.md</span>
           <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-          Download README.md
         </button>
         <button
           type="button"
-          onClick={onDownloadWorkflow}
-          className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-medium text-[#E6EDF3] transition-colors cursor-pointer"
+          onClick={() => onDownloadFile('heroDark')}
+          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
         >
+          <span>assets/hero-dark.svg</span>
           <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
-          Download snake.yml
+        </button>
+        <button
+          type="button"
+          onClick={() => onDownloadFile('heroLight')}
+          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
+        >
+          <span>assets/hero-light.svg</span>
+          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onDownloadFile('profile3d')}
+          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
+        >
+          <span>profile-3d.yml</span>
+          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onDownloadFile('guestbook')}
+          className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-lg border border-[#30363D] bg-[#0D1117] hover:bg-[#21262D] text-xs font-mono text-[#E6EDF3] transition-colors cursor-pointer"
+        >
+          <span>guestbook.yml</span>
+          <Download className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
         </button>
       </section>
     </aside>

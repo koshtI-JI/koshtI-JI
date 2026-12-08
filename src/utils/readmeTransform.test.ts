@@ -66,10 +66,25 @@ test('applyReadmeOverrides keeps defaults when values are empty or invalid', () 
   assert.match(result, /username=koshtI-JI/);
 });
 
-test('applyWorkflowOverrides updates github_user_name in snake.yml', () => {
-  const updated = applyWorkflowOverrides(SAMPLE_WORKFLOW, 'custom-user');
-  assert.match(updated, /github_user_name: custom-user/);
+test('applyWorkflowOverrides updates both github_user_name and USERNAME keys', () => {
+  const updatedSnake = applyWorkflowOverrides(SAMPLE_WORKFLOW, 'custom-user');
+  assert.match(updatedSnake, /github_user_name: custom-user/);
   assert.equal(applyWorkflowOverrides(SAMPLE_WORKFLOW, DEFAULT_OVERRIDES.githubUsername), SAMPLE_WORKFLOW);
+
+  const sample3d = '          USERNAME: koshtI-JI\n';
+  const updated3d = applyWorkflowOverrides(sample3d, 'custom-user');
+  assert.match(updated3d, /USERNAME: custom-user/);
+});
+
+test('applyReadmeOverrides updates guestbook issue repository links when username changes', () => {
+  const guestbookMd =
+    '[Sign](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=guestbook%3A+Hi)';
+  const result = applyReadmeOverrides(guestbookMd, {
+    githubUsername: 'alex-dev',
+    linkedinHandle: 'alex',
+    email: 'alex@example.com',
+  });
+  assert.match(result, /https:\/\/github\.com\/alex-dev\/alex-dev\/issues\/new/);
 });
 
 test('extractOutline parses headings and computeDocumentStats counts embeds', () => {

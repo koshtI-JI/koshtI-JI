@@ -56,14 +56,16 @@ export function applyReadmeOverrides(rawReadme: string, overrides: ProfileOverri
 }
 
 /**
- * Applies the GitHub username to the snake workflow YAML.
+ * Applies the GitHub username to GitHub Actions workflow YAML files.
  */
 export function applyWorkflowOverrides(rawWorkflow: string, githubUsername: string): string {
   const username = sanitizeHandle(githubUsername, DEFAULT_OVERRIDES.githubUsername);
   if (username === DEFAULT_OVERRIDES.githubUsername) {
     return rawWorkflow;
   }
-  return rawWorkflow.replaceAll(`github_user_name: ${DEFAULT_OVERRIDES.githubUsername}`, `github_user_name: ${username}`);
+  return rawWorkflow
+    .replaceAll(`github_user_name: ${DEFAULT_OVERRIDES.githubUsername}`, `github_user_name: ${username}`)
+    .replaceAll(`USERNAME: ${DEFAULT_OVERRIDES.githubUsername}`, `USERNAME: ${username}`);
 }
 
 /**
@@ -75,7 +77,7 @@ export function extractOutline(markdown: string): OutlineItem[] {
   for (const line of lines) {
     const match = line.match(/^###\s+(.+)$/);
     if (match) {
-      const cleanLabel = match[1].replace(/`/g, '').trim();
+      const cleanLabel = match[1].replace(/`/g, '').replace(/&amp;/g, '&').trim();
       const id = cleanLabel
         .toLowerCase()
         .replace(/[^a-z0-9\s-]/g, '')

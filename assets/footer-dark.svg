@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 76" width="880" height="76" role="img" aria-label="Om Koshti Footer Dark">
+  <defs>
+    <linearGradient id="fGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="50%" stop-color="#111C2D" />
+      <stop offset="100%" stop-color="#0D1117" />
+    </linearGradient>
+    <linearGradient id="fLineDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      @keyframes pulseLine {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      .glow { animation: pulseLine 4s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="868" height="64" rx="14" fill="url(#fGradDark)" stroke="#1E2B3D" stroke-width="1" />
+  <rect class="glow" x="140" y="6" width="600" height="1.5" fill="url(#fLineDark)" />
+  <text x="440" y="36" text-anchor="middle" class="mono" font-size="12.5" fill="#E6EDF3">Om Koshti · Full-Stack Web &amp; SAP ABAP Engineer</text>
+  <text x="440" y="55" text-anchor="middle" class="mono" font-size="11" fill="#7D8FA3">Built with custom animated SVG · 3D Isometric City · GitHub Actions</text>
+</svg>
