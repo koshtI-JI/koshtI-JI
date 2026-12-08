@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* GitHub-authentic Markdown canvas typography & tables */
+.gh-markdown {
+  font-size: 15px;
+  line-height: 1.65;
+  word-wrap: break-word;
+}
+
+.gh-markdown h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--gh-border);
+  color: var(--gh-fg);
+}
+
+.gh-markdown p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.gh-markdown p[align="center"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gh-markdown a {
+  color: var(--gh-link);
+  text-decoration: none;
+}
+
+.gh-markdown a:hover {
+  text-decoration: underline;
+}
+
+.gh-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.gh-markdown code {
+  padding: 0.16em 0.42em;
+  font-size: 0.85em;
+  background-color: var(--gh-code-bg);
+  color: var(--gh-code-fg);
+  border-radius: 5px;
+}
+
+.gh-markdown pre {
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  background-color: var(--gh-pre-bg);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.gh-markdown pre code {
+  padding: 0;
+  background: transparent;
+  color: var(--gh-fg);
+  font-size: inherit;
+}
+
+.gh-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  display: table;
+  font-size: 0.92rem;
+}
+
+.gh-markdown th,
+.gh-markdown td {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--gh-border);
+  vertical-align: top;
+}
+
+.gh-markdown thead th {
+  font-weight: 600;
+  text-align: left;
+  background-color: var(--gh-table-header);
+  color: var(--gh-fg);
+}
+
+.gh-markdown tbody tr:nth-child(2n) {
+  background-color: var(--gh-table-alt);
+}
+
+.gh-markdown td img {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 3px 2px 0;
+}
+
+.gh-theme-dark {
+  --gh-bg: #0d1117;
+  --gh-fg: #e6edf3;
+  --gh-muted: #8b949e;
+  --gh-border: #30363d;
+  --gh-link: #38bdf8;
+  --gh-code-bg: rgba(110, 118, 129, 0.25);
+  --gh-code-fg: #e6edf3;
+  --gh-pre-bg: #161b22;
+  --gh-table-header: #161b22;
+  --gh-table-alt: rgba(22, 27, 34, 0.55);
+}
+
+.gh-theme-light {
+  --gh-bg: #ffffff;
+  --gh-fg: #1f2328;
+  --gh-muted: #656d76;
+  --gh-border: #d0d7de;
+  --gh-link: #0284c7;
+  --gh-code-bg: rgba(175, 184, 193, 0.24);
+  --gh-code-fg: #1f2328;
+  --gh-pre-bg: #f6f8fa;
+  --gh-table-header: #f6f8fa;
+  --gh-table-alt: #f6f8fa;
+}

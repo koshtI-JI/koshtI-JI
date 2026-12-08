@@ -10,10 +10,10 @@
 
 <p align="center">
   <a href="https://linkedin.com/in/your-linkedin-username" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-161B22?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
   </a>
   <a href="mailto:your-email@example.com">
-    <img src="https://img.shields.io/badge/Email-0D1117?style=for-the-badge&logo=gmail&logoColor=38BDF8" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-161B22?style=for-the-badge&logo=gmail&logoColor=38BDF8" alt="Email" />
   </a>
   <a href="https://koshti-ji.github.io/SSC-CGL/" target="_blank">
     <img src="https://img.shields.io/badge/Path_to_CGL-0284C7?style=for-the-badge&logo=googlechrome&logoColor=FFFFFF" alt="Path to CGL Live Project" />
@@ -72,7 +72,7 @@ const omKoshti = {
 | :--- | :--- |
 | **Frontend** | <img src="https://skillicons.dev/icons?i=react,ts,js,tailwind,html,css,vite&theme=dark" alt="Frontend Skills" /> |
 | **Backend & Cloud** | <img src="https://skillicons.dev/icons?i=nodejs,firebase,cloudflare,postman&theme=dark" alt="Backend and Cloud Skills" /> |
-| **Enterprise / SAP** | <img src="https://img.shields.io/badge/SAP_ABAP-0D1117?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SAP ABAP" /> <img src="https://img.shields.io/badge/SE11_DDIC-0D1117?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE11 Data Dictionary" /> <img src="https://img.shields.io/badge/SE38_ALV-0D1117?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE38 ALV" /> <img src="https://img.shields.io/badge/SE80_Module_Pool-0D1117?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE80 Module Pool" /> <img src="https://img.shields.io/badge/TMG-0D1117?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="TMG" /> |
+| **Enterprise / SAP** | <img src="https://img.shields.io/badge/SAP_ABAP-161B22?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SAP ABAP" /> <img src="https://img.shields.io/badge/SE11_DDIC-161B22?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE11 Data Dictionary" /> <img src="https://img.shields.io/badge/SE38_ALV-161B22?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE38 ALV" /> <img src="https://img.shields.io/badge/SE80_Module_Pool-161B22?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="SE80 Module Pool" /> <img src="https://img.shields.io/badge/TMG-161B22?style=for-the-badge&logo=sap&logoColor=38BDF8" alt="TMG" /> |
 | **Tools & Workflow** | <img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,figma&theme=dark" alt="Tools and Workflow" /> |
 
 <br />
