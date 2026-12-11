@@ -19,26 +19,23 @@
   <a href="https://koshti-ji.github.io/SSC-CGL/" target="_blank">
     <img src="https://img.shields.io/badge/Path_to_CGL-0284C7?style=for-the-badge&logo=googlechrome&logoColor=FFFFFF" alt="Path to CGL Live PWA" />
   </a>
-  <a href="https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-4&body=Just+click+%22Create%22+to+lock+in+your+move!" target="_blank">
-    <img src="https://img.shields.io/badge/Play_README_Arena-161B22?style=for-the-badge&logo=github&logoColor=FBBF24" alt="Play README Arena" />
-  </a>
   <img src="https://komarev.com/ghpvc/?username=koshtI-JI&label=VIEWS&color=0284c7&style=for-the-badge" alt="Profile Views" />
 </p>
 
 <br />
 
-### `01.` Engineering Capability Radar
+### `01.` Engineering Capability Radar & Core Stack
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/radar-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/radar-light.svg" />
-    <img alt="Om Koshti — Hexagonal Engineering Capability Radar & Telemetry" src="./assets/radar-dark.svg" width="100%" />
+    <img alt="Om Koshti — Hexagonal Engineering Capability Radar & Proficiency Matrix" src="./assets/radar-dark.svg" width="100%" />
   </picture>
 </p>
 
 ```ts
-// whoami.ts — Dual-Core Spec
+// whoami.ts — Dual-Core Engineering Profile
 const omKoshti = {
   cores: {
     web: "React · TypeScript · Node.js · Tailwind · Firebase · Cloudflare Workers",
@@ -50,6 +47,13 @@ const omKoshti = {
   mission: "Bridge edge-speed cloud web engineering with mission-critical SAP ERP precision.",
 } as const;
 ```
+
+| Layer | Production Technologies |
+| :--- | :--- |
+| **Frontend & UI** | <img src="https://skillicons.dev/icons?i=react,ts,js,tailwind,html,css,vite&theme=dark" alt="Frontend Skills" /> |
+| **Backend & Edge** | <img src="https://skillicons.dev/icons?i=nodejs,firebase,cloudflare,postman&theme=dark" alt="Backend and Edge Skills" /> |
+| **SAP ABAP / ERP** | <img src="https://img.shields.io/badge/SAP_ABAP-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SAP ABAP" /> <img src="https://img.shields.io/badge/SE11_DDIC-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE11 Data Dictionary" /> <img src="https://img.shields.io/badge/SE38_ALV-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE38 ALV" /> <img src="https://img.shields.io/badge/SE80_Module_Pool-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE80 Module Pool" /> <img src="https://img.shields.io/badge/TMG-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="TMG" /> |
+| **Workflow & CI/CD** | <img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,figma&theme=dark" alt="Tools and Workflow" /> |
 
 <br />
 
@@ -155,59 +159,19 @@ const omKoshti = {
 
 <br />
 
-### `03.` Playable Community Arena (Live via GitHub Actions)
-
-> **It's your turn!** Click any `⬜` tile below and hit **Create Issue** — `.github/workflows/arena.yml` automatically updates this README board in seconds.
-
-<!-- ARENA:START -->
-<!-- STATE:__X______:O -->
-| [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-0&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-1&body=Just+click+%22Create%22+to+lock+in+your+move!) | ❌ |
-| :---: | :---: | :---: |
-| [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-3&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-4&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-5&body=Just+click+%22Create%22+to+lock+in+your+move!) |
-| [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-6&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-7&body=Just+click+%22Create%22+to+lock+in+your+move!) | [⬜](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Amove-8&body=Just+click+%22Create%22+to+lock+in+your+move!) |
-
-**Next Turn:** `O` · **Last Move:** [@koshtI-JI](https://github.com/koshtI-JI) · [Reset Board ↻](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=arena%3Areset&body=Submit+to+start+a+fresh+round!)
-<!-- ARENA:END -->
-
-<br />
-
-### `04.` 3D Isometric Contribution City
+### `03.` Achievements, Academics & Live Activity
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-gitblock.svg" />
-    <img alt="3D Isometric GitHub Contribution City" src="./profile-3d-contrib/profile-night-view.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/credentials-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/credentials-light.svg" />
+    <img alt="Om Koshti — Verified National Ranks, Academics, and Role Focus" src="./assets/credentials-dark.svg" width="100%" />
   </picture>
 </p>
 
-<details>
-  <summary><strong>Expand Tech Stack Matrix &amp; Live GitHub Telemetry</strong></summary>
-  <br />
-
-  | Layer | Technologies |
-  | :--- | :--- |
-  | **Frontend** | <img src="https://skillicons.dev/icons?i=react,ts,js,tailwind,html,css,vite&theme=dark" alt="Frontend Skills" /> |
-  | **Backend &amp; Edge** | <img src="https://skillicons.dev/icons?i=nodejs,firebase,cloudflare,postman&theme=dark" alt="Backend and Edge Skills" /> |
-  | **Enterprise / SAP** | <img src="https://img.shields.io/badge/SAP_ABAP-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SAP ABAP" /> <img src="https://img.shields.io/badge/SE11_DDIC-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE11 Data Dictionary" /> <img src="https://img.shields.io/badge/SE38_ALV-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE38 ALV" /> <img src="https://img.shields.io/badge/SE80_Module_Pool-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="SE80 Module Pool" /> <img src="https://img.shields.io/badge/TMG-161B22?style=for-the-badge&logo=sap&logoColor=FBBF24" alt="TMG" /> |
-  | **Tools &amp; CI/CD** | <img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,figma&theme=dark" alt="Tools and Workflow" /> |
-
-  <p align="center">
-    <img src="https://streak-stats.demolab.com?user=koshtI-JI&theme=tokyonight&background=0D1117&border=21262D&ring=38BDF8&fire=FBBF24&currStreakLabel=38BDF8&sideLabels=C9D1D9&currStreakNum=F0F9FF&sideNums=F0F9FF&dates=8B949E" alt="GitHub Streak Stats" />
-  </p>
-</details>
-
-<br />
-
-### `05.` Live Visitor Guestbook
-
-> Want your name pinned here? **[Sign the Guestbook ↗](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=guestbook%3A+Hello+Om!&body=Drop+your+message+here!)** — powered automatically by `.github/workflows/guestbook.yml`.
-
-<!-- GUESTBOOK:START -->
-| Visitor | Message | Date |
-| :--- | :--- | :--- |
-| [@koshtI-JI](https://github.com/koshtI-JI) | Built a dual-core schematic, capability radar, 3D city & playable arena — drop your note! | `2026-12-08` |
-<!-- GUESTBOOK:END -->
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=koshtI-JI&theme=tokyonight&background=0D1117&border=21262D&ring=38BDF8&fire=FBBF24&currStreakLabel=38BDF8&sideLabels=C9D1D9&currStreakNum=F0F9FF&sideNums=F0F9FF&dates=8B949E" alt="GitHub Streak Stats" />
+</p>
 
 <br />
 

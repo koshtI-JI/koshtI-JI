@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   DEFAULT_OVERRIDES,
   applyReadmeOverrides,
@@ -76,17 +78,6 @@ test('applyWorkflowOverrides updates both github_user_name and USERNAME keys', (
   assert.match(updated3d, /USERNAME: custom-user/);
 });
 
-test('applyReadmeOverrides updates guestbook issue repository links when username changes', () => {
-  const guestbookMd =
-    '[Sign](https://github.com/koshtI-JI/koshtI-JI/issues/new?title=guestbook%3A+Hi)';
-  const result = applyReadmeOverrides(guestbookMd, {
-    githubUsername: 'alex-dev',
-    linkedinHandle: 'alex',
-    email: 'alex@example.com',
-  });
-  assert.match(result, /https:\/\/github\.com\/alex-dev\/alex-dev\/issues\/new/);
-});
-
 test('extractOutline parses headings and computeDocumentStats counts embeds', () => {
   const outline = extractOutline(SAMPLE_README);
   assert.deepEqual(outline, [
@@ -98,4 +89,28 @@ test('extractOutline parses headings and computeDocumentStats counts embeds', ()
   assert.equal(stats.sections, 2);
   assert.equal(stats.externalEmbeds, 3);
   assert.ok(stats.lines > 5);
+});
+
+test('repository README.md ships streamlined 01-03 sections with valid local SVG assets', () => {
+  const readmePath = path.resolve(process.cwd(), 'README.md');
+  const readme = fs.readFileSync(readmePath, 'utf8');
+  const outline = extractOutline(readme);
+
+  assert.deepEqual(
+    outline.map((item) => item.label),
+    [
+      '01. Engineering Capability Radar & Core Stack',
+      '02. Featured Projects & Live Deployments',
+      '03. Achievements, Academics & Live Activity',
+    ],
+  );
+
+  assert.doesNotMatch(readme, /ARENA:START|GUESTBOOK:START|profile-3d-contrib|Play_README_Arena/);
+
+  const assetRefs = [...readme.matchAll(/\.\/assets\/([a-z0-9-]+\.svg)/gi)].map((m) => m[1]);
+  assert.ok(assetRefs.length >= 18, 'Expected dark & light SVG pairs for blueprint, radar, projects, credentials, and footer');
+  for (const filename of new Set(assetRefs)) {
+    const fullPath = path.resolve(process.cwd(), 'assets', filename);
+    assert.ok(fs.existsSync(fullPath), `Missing SVG asset referenced in README.md: ${filename}`);
+  }
 });

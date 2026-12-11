@@ -4,23 +4,23 @@ import rawReadme from '../README.md?raw';
 import rawBlueprintDark from '../assets/blueprint-dark.svg?raw';
 import rawBlueprintLight from '../assets/blueprint-light.svg?raw';
 import rawRadarDark from '../assets/radar-dark.svg?raw';
-import rawArenaWorkflow from '../.github/workflows/arena.yml?raw';
-import rawProfile3dWorkflow from '../.github/workflows/profile-3d.yml?raw';
-import rawGuestbookWorkflow from '../.github/workflows/guestbook.yml?raw';
+import rawRadarLight from '../assets/radar-light.svg?raw';
+import rawProjCglDark from '../assets/proj-cgl-dark.svg?raw';
+import rawCredentialsDark from '../assets/credentials-dark.svg?raw';
+import rawCredentialsLight from '../assets/credentials-light.svg?raw';
 import { CodeViewer } from './components/CodeViewer';
 import { MarkdownPreview } from './components/MarkdownPreview';
-import { Sidebar } from './components/Sidebar';
+import { Sidebar, type ExportFileKey } from './components/Sidebar';
 import {
   DEFAULT_OVERRIDES,
   type ProfileOverrides,
   applyReadmeOverrides,
-  applyWorkflowOverrides,
   computeDocumentStats,
   extractOutline,
   sanitizeHandle,
 } from './utils/readmeTransform';
 
-type FileKey = 'readme' | 'blueprintDark' | 'blueprintLight' | 'radarDark' | 'arena' | 'profile3d' | 'guestbook';
+type FileKey = ExportFileKey;
 type ActiveTab = 'preview' | FileKey;
 
 function triggerFileDownload(filename: string, content: string) {
@@ -42,10 +42,6 @@ export function App() {
   const [copiedTarget, setCopiedTarget] = useState<FileKey | null>(null);
 
   const readmeContent = useMemo(() => applyReadmeOverrides(rawReadme, overrides), [overrides]);
-  const profile3dContent = useMemo(
-    () => applyWorkflowOverrides(rawProfile3dWorkflow, overrides.githubUsername),
-    [overrides.githubUsername],
-  );
   const outline = useMemo(() => extractOutline(readmeContent), [readmeContent]);
   const stats = useMemo(() => computeDocumentStats(readmeContent), [readmeContent]);
   const effectiveUsername = sanitizeHandle(overrides.githubUsername, DEFAULT_OVERRIDES.githubUsername);
@@ -75,23 +71,29 @@ export function App() {
       language: 'SVG + CSS Animations',
       content: rawRadarDark,
     },
-    arena: {
-      filename: '.github/workflows/arena.yml',
-      downloadName: 'arena.yml',
-      language: 'GitHub Actions YAML',
-      content: rawArenaWorkflow,
+    radarLight: {
+      filename: 'assets/radar-light.svg',
+      downloadName: 'radar-light.svg',
+      language: 'SVG + CSS Animations',
+      content: rawRadarLight,
     },
-    profile3d: {
-      filename: '.github/workflows/profile-3d.yml',
-      downloadName: 'profile-3d.yml',
-      language: 'GitHub Actions YAML',
-      content: profile3dContent,
+    projCglDark: {
+      filename: 'assets/proj-cgl-dark.svg',
+      downloadName: 'proj-cgl-dark.svg',
+      language: 'SVG + CSS Animations',
+      content: rawProjCglDark,
     },
-    guestbook: {
-      filename: '.github/workflows/guestbook.yml',
-      downloadName: 'guestbook.yml',
-      language: 'GitHub Actions YAML',
-      content: rawGuestbookWorkflow,
+    credentialsDark: {
+      filename: 'assets/credentials-dark.svg',
+      downloadName: 'credentials-dark.svg',
+      language: 'SVG',
+      content: rawCredentialsDark,
+    },
+    credentialsLight: {
+      filename: 'assets/credentials-light.svg',
+      downloadName: 'credentials-light.svg',
+      language: 'SVG',
+      content: rawCredentialsLight,
     },
   };
 
@@ -135,9 +137,8 @@ export function App() {
     { key: 'readme', label: 'README.md', mono: true },
     { key: 'blueprintDark', label: 'blueprint.svg', mono: true },
     { key: 'radarDark', label: 'radar.svg', mono: true },
-    { key: 'arena', label: 'arena.yml', mono: true },
-    { key: 'profile3d', label: 'profile-3d.yml', mono: true },
-    { key: 'guestbook', label: 'guestbook.yml', mono: true },
+    { key: 'projCglDark', label: 'proj-cgl.svg', mono: true },
+    { key: 'credentialsDark', label: 'credentials.svg', mono: true },
   ];
 
   return (

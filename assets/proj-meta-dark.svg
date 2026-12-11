@@ -1,26 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 206" width="432" height="206" role="img" aria-label="Meta Rescue — TypeScript Web App on GitHub Pages">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 214" width="432" height="214" role="img" aria-label="Meta Rescue — TypeScript Web App on GitHub Pages">
   <defs>
     <style>
       .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
       .sans { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
-      @keyframes pingR { 0% { r: 4; opacity: 0.9; } 100% { r: 16; opacity: 0; } }
-      .ring { animation: pingR 2.2s ease-out infinite; }
     </style>
   </defs>
-  <rect x="3" y="3" width="426" height="200" rx="14" fill="#0B1618" stroke="#164E4A" stroke-width="1.2" />
-  <rect x="20" y="3" width="90" height="2.5" rx="1" fill="#10B981" />
+  <rect x="3" y="3" width="426" height="208" rx="14" fill="#0A1517" stroke="#164E4A" stroke-width="1.2" />
+  <rect x="22" y="3" width="72" height="2.5" rx="1" fill="#10B981" />
 
-  <text x="22" y="30" class="mono" font-size="9.5" fill="#34D399" letter-spacing="0.9">LIVE ON GITHUB PAGES · TYPESCRIPT</text>
-  <text x="22" y="56" class="sans" font-size="18" font-weight="700" fill="#F8FAFC">Meta Rescue Web App</text>
-  <text x="22" y="77" class="sans" font-size="12" fill="#94A3B8">Modern TypeScript web application built with modular</text>
-  <text x="22" y="94" class="sans" font-size="12" fill="#94A3B8">component architecture &amp; fast GitHub Pages delivery.</text>
+  <text x="22" y="32" class="mono" font-size="9.5" font-weight="600" fill="#34D399" letter-spacing="0.9">LIVE ON GITHUB PAGES · TYPESCRIPT</text>
+  <text x="22" y="60" class="sans" font-size="18.5" font-weight="700" fill="#F8FAFC">Meta Rescue Web App</text>
+  <text x="22" y="82" class="sans" font-size="12" fill="#94A3B8">Structured TypeScript web application engineered with</text>
+  <text x="22" y="99" class="sans" font-size="12" fill="#94A3B8">reusable UI components &amp; automated Pages delivery.</text>
 
-  <rect x="22" y="110" width="388" height="44" rx="8" fill="#071012" stroke="#133D3A" />
-  <circle cx="44" cy="132" r="4" fill="#34D399" />
-  <circle class="ring" cx="44" cy="132" r="4" fill="none" stroke="#34D399" stroke-width="1.5" />
-  <text x="64" y="128" class="mono" font-size="9.5" fill="#6EE7B7">https://koshti-ji.github.io/meta-rescue/</text>
-  <text x="64" y="144" class="mono" font-size="9" fill="#64748B">REPO: koshtI-JI/meta-rescue · Live Deployment</text>
+  <rect x="22" y="116" width="388" height="46" rx="9" fill="#070F11" stroke="#133D3A" />
+  <text x="36" y="135" class="mono" font-size="10" fill="#6EE7B7">koshti-ji.github.io/meta-rescue/</text>
+  <text x="36" y="151" class="mono" font-size="9" fill="#7D8FA3">koshtI-JI/meta-rescue  ·  Static CI Build</text>
 
-  <text x="22" y="182" class="mono" font-size="10.5" fill="#34D399">↗ Launch Live App</text>
-  <text x="410" y="182" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">TypeScript · Pages</text>
+  <text x="22" y="190" class="mono" font-size="10.5" fill="#34D399">↗ Launch Live App</text>
+  <text x="410" y="190" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">TypeScript · Pages</text>
 </svg>

@@ -1,6 +1,16 @@
 import { Download, RotateCcw } from 'lucide-react';
 import type { DocumentStats, OutlineItem, ProfileOverrides } from '../utils/readmeTransform';
 
+export type ExportFileKey =
+  | 'readme'
+  | 'blueprintDark'
+  | 'blueprintLight'
+  | 'radarDark'
+  | 'radarLight'
+  | 'projCglDark'
+  | 'credentialsDark'
+  | 'credentialsLight';
+
 interface SidebarProps {
   overrides: ProfileOverrides;
   outline: OutlineItem[];
@@ -9,9 +19,7 @@ interface SidebarProps {
   onChange: (next: ProfileOverrides) => void;
   onReset: () => void;
   onSelectSection: (id: string) => void;
-  onDownloadFile: (
-    fileKey: 'readme' | 'blueprintDark' | 'blueprintLight' | 'radarDark' | 'arena' | 'profile3d' | 'guestbook',
-  ) => void;
+  onDownloadFile: (fileKey: ExportFileKey) => void;
 }
 
 export function Sidebar({
@@ -86,8 +94,8 @@ export function Sidebar({
         </div>
 
         <p className="mt-3.5 text-xs leading-relaxed text-[#8B949E]">
-          Updates <code className="font-mono text-[#C9D1D9]">README.md</code>, Arena/Guestbook links, and{' '}
-          <code className="font-mono text-[#C9D1D9]">profile-3d.yml</code> live.
+          Updates <code className="font-mono text-[#C9D1D9]">README.md</code> contact links and live GitHub stats URLs
+          immediately.
         </p>
       </section>
 
@@ -126,9 +134,10 @@ export function Sidebar({
             ['blueprintDark', 'assets/blueprint-dark.svg'],
             ['blueprintLight', 'assets/blueprint-light.svg'],
             ['radarDark', 'assets/radar-dark.svg'],
-            ['arena', '.github/workflows/arena.yml'],
-            ['profile3d', '.github/workflows/profile-3d.yml'],
-            ['guestbook', '.github/workflows/guestbook.yml'],
+            ['radarLight', 'assets/radar-light.svg'],
+            ['projCglDark', 'assets/proj-cgl-dark.svg'],
+            ['credentialsDark', 'assets/credentials-dark.svg'],
+            ['credentialsLight', 'assets/credentials-light.svg'],
           ] as const
         ).map(([key, label]) => (
           <button
